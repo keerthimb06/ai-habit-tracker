@@ -316,7 +316,7 @@ tool-related limitations are documented in:
 ![Statistics](docs/screenshots/statictics.png)
 
 ### AI Weekly Insights
-![Weekly Overview](docs/screenshots/weekly%20overview.png)
+![Weekly Insights](docs/screenshots/weekly%20insights.png)
 
 ### AI Personal Chatbot
 ![AI Chatbot](docs/screenshots/personal%20chatbot.png)
