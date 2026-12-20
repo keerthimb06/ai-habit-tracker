@@ -1,267 +1,227 @@
-# AI Development Experience - Code0
+# Code0 AI-Assisted Development Experience
 
-**Project:** AI Habit Tracker
-**Developer:** Keerthi M B
+**Project:** AI Habit Tracker  
+**Developer:** Keerthi M B  
+**AI Development Tool:** Code0 VS Code Extension  
+**AI Provider:** OpenRouter  
+**Repository:** https://github.com/keerthimb06/ai-habit-tracker
 
 ## 1. Introduction
 
-AI Habit Tracker is a full-stack MERN application designed to
-help users manage habits, track progress, and receive personalized
-AI-powered recommendations.
+Code0 was used during the development and refinement of the
+MERN-based AI Habit Tracker application to assist with code
+review, validation improvements, debugging, and test case
+generation.
 
-Code0 is the designated AI-assisted development tool for this
-technical assessment.
+AI-generated recommendations were evaluated against the
+existing implementation before making changes. Manual testing
+was performed using Postman and the Node.js terminal.
 
-The intended use of Code0 includes application architecture
-review, code quality analysis, debugging, validation, frontend
-integration, and test case preparation.
+## 2. Development Activity 1 — Backend Controller Review
 
-## 2. Development Environment
+### Objective
 
-| Component | Technology |
-|-----------|------------|
-| Code Editor | Visual Studio Code |
-| AI Development Extension | Code0 |
-| AI Provider | OpenRouter |
-| Frontend | React.js |
-| Backend | Node.js and Express.js |
-| Database | MongoDB Atlas |
-| API Testing | Postman |
+Review the habit management controller for validation issues,
+authorization weaknesses, runtime errors, and inconsistent
+HTTP responses.
 
-## 3. Code0 Development Activities
+### File Reviewed
 
-### Activity 1: Application Architecture Review
+`backend/controllers/habitController.js`
 
-**Objective:**
+### How Code0 Helped
 
-Review the MERN application structure and identify opportunities
-to improve separation of concerns and maintainability.
+Code0 identified several potential improvements:
 
-**Files involved:**
+- Insufficient input validation.
+- Acceptance of empty habit reorder arrays.
+- Missing validation of habit IDs during reordering.
+- Silent success for nonexistent or inaccessible habit IDs.
+- Potential partial updates during database failures.
+- Repeated error-handling logic.
 
-- backend/server.js
-- backend/controllers/
-- backend/models/
-- backend/routes/
-- backend/middleware/
-- frontend/src/api/
+### Independent Verification
 
-**Prompt:**
+The recommendations were compared with the existing controller,
+Mongoose schema, and authentication middleware.
 
-Review the architecture of my MERN AI Habit Tracker. Analyze the
-models, controllers, routes, authentication middleware, frontend
-API configuration and database integration. Identify structural
-issues and suggest maintainability improvements without changing
+A Postman request to the reorder endpoint demonstrated that
+the original implementation could return 200 OK with a
+"Reordered" message for an invalid request.
+
+### Outcome
+
+The review identified a meaningful validation defect that
+required correction. Other recommendations were evaluated
+against the existing schema and API conventions.
+
+### Evidence
+
+![Before fix](code0-evidence/05-reorder-before-fix.png)
+
+## 3. Development Activity 2 — Reorder Validation Fix
+
+### Objective
+
+Improve the reliability of the habit reorder endpoint based
+on findings from the Code0 review.
+
+### Implementation
+
+The reorder controller was updated to validate:
+
+- Non-empty arrays.
+- Valid MongoDB ObjectId formats.
+- Duplicate habit IDs.
+- Existence and ownership of submitted habits before updating.
+
+Database updates remain scoped to the authenticated user.
+
+### Independent Verification
+
+Postman was used to verify invalid input scenarios and
+regression behavior.
+
+| Scenario | Expected | Observed |
+|---|---|---|
+| Non-array input | Validation error | Validation error returned |
+| Empty array | 400 Bad Request | 400 Bad Request |
+| Nonexistent habit ID | 400 Bad Request | 400 Bad Request |
+
+Valid reordering and subsequent retrieval were also manually
+performed by the developer.
+
+### Outcome
+
+Invalid requests no longer receive a misleading success
+response. Valid habit reordering remains supported.
+
+The implementation does not use a MongoDB transaction, so
+partial updates during database failures remain a limitation.
+
+### Evidence
+
+![After fix](code0-evidence/06-reorder-after-fix.png)
+
+![Empty array regression](code0-evidence/12-empty-reorder-regression.png)
+
+![Nonexistent habit](code0-evidence/13-nonexistent-habit-test.png)
+
+![Reorder persistence](code0-evidence/15-reorder-persistence-test.png)
+
+## 4. Development Activity 3 — AI Service Review
+
+### Objective
+
+Evaluate error handling and response parsing in the Gemini AI
+integration.
+
+### File Reviewed
+
+`backend/utils/aiService.js`
+
+### How Code0 Helped
+
+Code0 suggested checking for missing response text and
+considering temperature validation.
+
+The existing implementation was reviewed to determine which
+recommendations were necessary and which overlapped with
 existing functionality.
 
-**Independent verification:**
+### Independent Verification
 
-- Review module imports and dependencies.
-- Check separation between controllers, routes and models.
-- Verify MongoDB integration and middleware configuration.
+Node.js terminal tests were executed for:
 
-**Code0 outcome:** Pending successful execution.
+| Scenario | Actual Result | Status |
+|---|---|---|
+| Missing Gemini API key | Informative failure response | PASS |
+| Valid JSON | Successfully parsed | PASS |
+| Invalid JSON | SyntaxError caught by test | PASS |
 
-**Status:** Awaiting provider availability.
+### Outcome
 
----
+The tested functionality handled missing API configuration and
+JSON parsing as expected. No unnecessary code modifications
+were introduced for these scenarios.
 
-### Activity 2: Backend Validation and Authentication Review
+### Evidence
 
-**Objective:**
+![Code0 AI review](code0-evidence/07-code0-ai-service-review.png)
 
-Identify missing validations, inappropriate HTTP responses,
-authentication issues, and potential unauthorized access.
+![Missing API key test](code0-evidence/08-ai-service-missing-key-test.png)
 
-**Files involved:**
+![JSON validation](code0-evidence/09-ai-json-validation.png)
 
-- backend/controllers/authController.js
-- backend/controllers/habitController.js
-- backend/controllers/logController.js
-- backend/middleware/auth.js
-- backend/middleware/errorHandler.js
+## 5. Development Activity 4 — API Test Case Generation
 
-**Prompt:**
+### Objective
 
-Review the backend controllers and authentication middleware.
-Identify missing input validations, incorrect HTTP status codes,
-unauthorized access risks and common error-handling issues.
-Explain each finding and recommend minimal fixes.
+Use Code0 to assist with preparing positive, negative,
+authentication, and input validation test scenarios.
 
-**Independent verification:**
+### How Code0 Helped
 
-- Test authentication using Postman.
-- Verify valid and invalid login requests.
-- Check missing-token handling.
-- Validate user-specific data access.
+Code0 generated six API test scenarios covering endpoints
+related to authentication, habit creation, habit retrieval,
+and habit reordering.
 
-**Code0 outcome:** Pending successful execution.
+The generated scenarios included request methods, request
+bodies, expected HTTP status codes, and expected responses.
 
-**Status:** Planned.
+### Independent Verification
 
----
+Selected scenarios were executed manually using Postman.
+Expected responses were compared with actual API responses.
 
-### Activity 3: Frontend and Backend Integration
+The generated scenarios were adapted where necessary to match
+the updated controller implementation.
 
-**Objective:**
+### Outcome
 
-Review frontend API communication and identify issues related
-to authentication and API error handling.
+The testing process provided structured verification of
+validation behavior and helped identify regression scenarios.
 
-**Files involved:**
+Generated test cases that were not executed are not considered
+passed.
 
-- frontend/src/api/axios.js
-- frontend/src/context/
-- frontend/src/pages/
-- frontend/.env
-- backend/server.js
+### Evidence
 
-**Prompt:**
+![Code0 test generation](code0-evidence/10-code0-api-test-generation.png)
 
-Review the React Axios configuration and authentication context.
-Verify API connectivity, JWT handling, unauthorized responses,
-loading states and API error handling. Identify potential bugs
-and recommend improvements.
+![Invalid reorder test](code0-evidence/11-invalid-reorder-test.png)
 
-**Independent verification:**
+## 6. Tool Limitations and Independent Development
 
-- Verify frontend and backend server availability.
-- Test the backend health endpoint.
-- Validate browser API requests.
-- Test authenticated frontend operations.
+During initial Code0 usage, workspace access limitations and
+OpenRouter free-model usage limits interrupted the review.
 
-**Manual development findings:**
+Relevant source code was subsequently provided directly for
+focused analysis.
 
-A protocol mismatch caused an ERR_SSL_PROTOCOL_ERROR when
-HTTPS was used to access the local HTTP backend.
+MongoDB connectivity and local server port conflicts were
+troubleshot separately through terminal diagnostics.
 
-The URL was corrected to HTTP, and successful connectivity
-was independently verified through browser developer tools.
+The MongoDB connection configuration was updated to use IPv4
+after an independent connection test succeeded.
 
-This resolution was completed through manual debugging and
-is not attributed to Code0.
+These troubleshooting activities are not attributed to Code0.
 
-**Code0 outcome:** Pending successful execution.
+## 7. Responsible AI Usage
 
-**Status:** Planned.
+- AI recommendations were reviewed before implementation.
+- Selected scenarios were independently tested.
+- API keys, database credentials, and JWT secrets were not
+  included in public documentation.
+- Unnecessary recommendations were not implemented blindly.
+- Untested scenarios were not represented as successful tests.
 
----
+## 8. Conclusion
 
-### Activity 4: AI Integration and Error Handling Review
+Code0 assisted with identifying a validation defect, reviewing
+backend code, evaluating AI service behavior, and generating
+structured API test scenarios.
 
-**Objective:**
-
-Analyze the Gemini AI integration, response formatting,
-fallback mechanisms, and habit calculation logic.
-
-**Files involved:**
-
-- backend/controllers/aiController.js
-- backend/utils/aiService.js
-- backend/utils/dateHelpers.js
-- backend/models/AIInsight.js
-
-**Prompt:**
-
-Review the AI controller and AI service. Check Gemini error
-handling, JSON parsing, fallback suggestions, habit completion
-calculations, missing API key handling and streak calculations.
-Identify edge cases and propose minimal corrections.
-
-**Independent verification:**
-
-The following endpoints were manually tested using Postman:
-
-- Weekly Report
-- Suggest Habits
-- Recovery Plan
-- Chat Analysis
-- Morning Motivation
-
-All five returned successful responses for the tested scenarios.
-
-**Code0 outcome:** Pending successful execution.
-
-**Status:** Planned.
-
----
-
-### Activity 5: Test Case Preparation and Debugging
-
-**Objective:**
-
-Develop test scenarios that cover major workflows,
-negative conditions, edge cases, and database operations.
-
-**Prompt:**
-
-Generate functional, negative, boundary-value and integration
-test cases for my MERN AI Habit Tracker. Cover authentication,
-habit CRUD, completion tracking, streak calculations, MongoDB
-operations and AI endpoints. Provide test inputs, expected
-results and relevant HTTP status codes.
-
-**Independent verification:**
-
-- Execute API requests using Postman.
-- Compare responses with expected results.
-- Check MongoDB-backed application operations.
-- Validate frontend workflows.
-- Record observed results and limitations.
-
-Manual test cases are documented in TESTING.md.
-
-**Code0 outcome:** Pending successful execution.
-
-**Status:** Planned.
-
-## 4. Tool-Related Limitation
-
-During an attempted Code0 interaction, the OpenRouter provider
-reported that its daily free-model request limit had been reached.
-
-This temporarily prevented the successful completion of further
-Code0-assisted development activities.
-
-Independent development and manual testing continued while the
-provider limitation remained unresolved.
-
-The reported restriction is documented transparently rather
-than attributing manually completed work to Code0.
-
-## 5. Evidence
-
-Evidence of actual Code0 interactions will be stored in:
-
-code0-evidence/
-
-Evidence may include:
-
-- Submitted prompts
-- Code0 responses
-- Recommended code changes
-- Independent verification results
-- Screenshots of tool limitations
-
-## 6. Responsible AI Usage
-
-AI-generated recommendations must be independently reviewed
-before implementation.
-
-The developer remains responsible for:
-
-- Understanding the application architecture.
-- Reviewing generated code.
-- Validating application functionality.
-- Identifying and correcting errors.
-- Protecting credentials and user data.
-- Reporting actual development and testing results.
-
-## 7. Conclusion
-
-Code0 has been selected for architecture analysis, code review,
-debugging, integration validation and test preparation.
-
-Provider restrictions have temporarily limited its use.
-Completed activities and outcomes will be updated after
-successful Code0 interactions and independent verification.
+Independent verification ensured that the selected improvements
+were appropriate for the application and that observed results
+were documented accurately.

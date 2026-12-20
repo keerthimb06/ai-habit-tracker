@@ -205,17 +205,58 @@ export const archiveHabit = async (req, res) => {
 // Reorder habits
 export const reorderHabits = async (req, res) => {
     try {
-        const { order } = req.body;
+        const { order } = req.body || {};
 
-        // Array of habit IDs
-        if (!Array.isArray(order)) {
+        // Reject invalid or empty arrays
+        if (!Array.isArray(order) || order.length === 0) {
             return res.status(400).json({
-                message: "order must be an array",
+                message: "order must be a non-empty array",
             });
         }
 
+        // Validate MongoDB ObjectId format
+        const validIds = order.every(
+            (id) =>
+                typeof id === "string" &&
+                /^[a-fA-F0-9]{24}$/.test(id)
+        );
+
+        if (!validIds) {
+            return res.status(400).json({
+                message: "Invalid habit ID",
+            });
+        }
+
+        const normalizedOrder = order.map((id) =>
+            id.toLowerCase()
+        );
+
+        // Reject duplicate IDs
+        if (
+            new Set(normalizedOrder).size !==
+            normalizedOrder.length
+        ) {
+            return res.status(400).json({
+                message: "Duplicate habit IDs are not allowed",
+            });
+        }
+
+        // Verify that all habits belong to the current user
+        const habits = await Habit.find({
+            _id: { $in: normalizedOrder },
+            userId: req.user._id,
+        }).select("_id");
+
+        if (habits.length !== normalizedOrder.length) {
+            return res.status(400).json({
+                message:
+                    "One or more habit IDs are invalid or inaccessible",
+            });
+        }
+
+        // Update habit positions
         await Promise.all(
-            order.map((id, idx) =>
+            normalizedOrder.map((id, idx) =>
                 Habit.updateOne(
                     {
                         _id: id,

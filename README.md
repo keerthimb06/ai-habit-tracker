@@ -100,7 +100,7 @@ AIHABITTRACKER/
 │   ├── package.json
 │   └── server.js
 ├── frontend/
-│   └── ai-habit-tracker-ui-boilerplate-code/
+│   └── ai-habit-tracker/
 │       ├── src/
 │       │   ├── api/
 │       │   ├── assets/
@@ -169,7 +169,7 @@ http://localhost:8000
 From the project root:
 
 ```bash
-cd frontend/ai-habit-tracker-ui-boilerplate-code
+cd frontend/ai-habit-tracker
 npm install
 ```
 
@@ -285,14 +285,30 @@ Detailed test cases and results are available in:
 
 ## 10. AI Development Experience — Code0
 
-Code0 is being evaluated as an AI-assisted development tool for
-architecture review, code validation, frontend integration,
-AI functionality debugging, and test case generation.
+The Code0 VS Code Extension was used to assist with code
+review, debugging, input validation improvements, AI service
+analysis, and API test case generation.
 
-Development activities, independent verification, outcomes, and any
-tool-related limitations are documented in:
+| Activity | Contribution | Outcome |
+|---|---|---|
+| Backend controller review | Identified validation and error-handling issues | Validation defect identified |
+| Habit reorder improvement | Suggested input and ownership validation | Invalid requests correctly rejected |
+| AI service review | Suggested response and error-handling improvements | Three utility test scenarios passed |
+| API test generation | Generated structured API test scenarios | Selected scenarios manually verified |
 
-[Code0 Development Experience](docs/CODE0-USAGE.md)
+AI-generated recommendations were independently evaluated
+before implementation. Postman and Node.js terminal tests
+were used to validate the relevant application behavior.
+
+### Supporting Documentation
+
+- [Code0 Development Experience](docs/CODE0-USAGE.md)
+- [Testing and Debugging Report](docs/TESTING.md)
+- [Code0 Evidence Screenshots](docs/code0-evidence/)
+
+Initial OpenRouter provider restrictions and workspace access
+limitations were encountered and documented transparently.
+Code0-assisted reviews were subsequently completed.
 
 
 ## 11. Application Screenshots
@@ -334,8 +350,10 @@ tool-related limitations are documented in:
 - Weekly reports may not fully account for newly created habits.
 - Recovery plans may be generated even if a streak is not broken.
 - JWT tokens are currently stored in localStorage.
-- Production-level security hardening and comprehensive automated
-  testing remain future improvements.
+- Habit reorder operations do not use database transactions,
+  so partial updates during database failures remain possible.
+- Production-level security hardening and comprehensive
+  automated testing remain future improvements.
 
 ## 13. Future Improvements
 

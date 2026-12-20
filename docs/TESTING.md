@@ -1,157 +1,239 @@
-# AI Habit Tracker - Testing Documentation
+# Application Testing and Debugging
 
-**Developer:** Keerthi M B
+**Project:** AI Habit Tracker  
+**Developer:** Keerthi M B  
+**Testing Approach:** Manual functional, integration, negative,
+and regression testing.
 
-## 1. Testing Objective
+## 1. Testing Objectives
 
-The objective of testing is to verify application functionality,
-API reliability, authentication, database operations, frontend
-integration, and AI-generated responses.
+- Validate major application workflows.
+- Verify frontend and backend communication.
+- Test REST API responses.
+- Verify MongoDB database operations.
+- Evaluate authentication and input validation.
+- Verify AI-powered features and error handling.
+- Identify defects and document their resolution.
 
 ## 2. Testing Environment
 
-| Component | Environment |
-|-----------|-------------|
+| Component | Configuration |
+|---|---|
 | Operating System | Windows |
 | Frontend | React.js and Vite |
 | Backend | Node.js and Express.js |
 | Database | MongoDB Atlas |
-| API Testing Tool | Postman |
-| AI Service | Google Gemini AI |
-| Development Tool | Visual Studio Code |
-| AI Development Assistant | Code0 |
+| API Testing | Postman |
+| Browser Testing | Browser Developer Tools |
+| AI Development Tool | Code0 |
+| AI Integration | Google Gemini |
+| Frontend URL | http://localhost:5173 |
+| Backend URL | http://localhost:8000 |
 
-## 3. Testing Approach
-
-- Functional testing
-- REST API testing
-- Authentication testing
-- Database integration testing
-- Negative testing
-- Frontend integration testing
-- AI response validation
-- Manual end-to-end testing
-
-## 4. Test Cases
+## 3. Functional Test Results
 
 | ID | Test Scenario | Expected Result | Actual Result | Status |
-|----|---------------|-----------------|---------------|--------|
-| TC-01 | Backend health check | API returns healthy status | Status returned as ok | Pass |
-| TC-02 | Register valid user | User account created | Registration successful | Pass |
-| TC-03 | Login with valid credentials | JWT token returned | Authentication successful | Pass |
-| TC-04 | Retrieve current user | Authenticated user returned | User details retrieved | Pass |
-| TC-05 | Create habit | Habit saved in database | Python habit created | Pass |
-| TC-06 | Mark habit complete | Completion record created | Completion recorded | Pass |
-| TC-07 | Weekly AI report | Personalized report generated | Correct completion count returned | Pass |
-| TC-08 | AI habit suggestions | Structured suggestions returned | Four AI-generated suggestions returned | Pass |
-| TC-09 | AI recovery plan | Three-day recovery plan returned | Personalized plan generated | Pass |
-| TC-10 | AI chat analysis | Answer based on habit data | Correct completion count and weekday returned | Pass |
-| TC-11 | Morning motivation | Personalized message returned | Today's completion recognized | Pass |
-| TC-12 | Frontend connectivity | Backend accessible from browser | Health response received | Pass |
-| TC-13 | Login from frontend | Dashboard displayed | Not yet tested | Pending |
-| TC-14 | Register from frontend | Account created | Not yet tested | Pending |
-| TC-15 | Update habit from frontend | Habit updated | Not yet tested | Pending |
-| TC-16 | Delete habit from frontend | Habit removed | Not yet tested | Pending |
-| TC-17 | Archive habit | Habit archived | Not yet verified | Pending |
-| TC-18 | Unmark habit completion | Completion removed | Not yet verified | Pending |
-| TC-19 | Heatmap visualization | Correct activity displayed | Not yet verified | Pending |
-| TC-20 | Dashboard statistics | Correct statistics displayed | Not yet verified | Pending |
-| TC-21 | Incorrect password | Authentication rejected | Not yet tested | Pending |
-| TC-22 | Missing JWT token | Unauthorized response | Not yet tested | Pending |
-| TC-23 | Invalid habit data | Validation error returned | Not yet tested | Pending |
-| TC-24 | Nonexistent habit ID | Appropriate error returned | Not yet tested | Pending |
-| TC-25 | Cross-user habit access | Access denied | Not yet tested | Pending |
-| TC-26 | Duplicate email registration | Registration rejected | Not yet tested | Pending |
-| TC-27 | Frontend logout | Session removed | Not yet tested | Pending |
-| TC-28 | Frontend AI integration | AI response displayed | Not yet tested | Pending |
-| TC-29 | Refresh authenticated page | Session handled correctly | Not yet tested | Pending |
-| TC-30 | Missing Gemini API key | Graceful error or fallback response | Not yet tested | Pending |
+|---|---|---|---|---|
+| TC-01 | Backend server startup | Server starts successfully | Server running on port 8000 | PASS |
+| TC-02 | MongoDB connection | Successful database connection | Connection established | PASS |
+| TC-03 | Backend health endpoint | Healthy response | Status returned as ok | PASS |
+| TC-04 | Frontend startup | Application loads | Application available | PASS |
+| TC-05 | Frontend-backend communication | Successful API communication | Health response received | PASS |
+| TC-06 | User authentication | Authenticated access | Protected API access successful | PASS |
+| TC-07 | Invalid JWT token | Authorization rejected | Token invalid message returned | PASS |
+| TC-08 | Create Python habit | Habit stored successfully | Habit document returned | PASS |
+| TC-09 | Retrieve habits | User habit list returned | 200 OK | PASS |
+| TC-10 | Mark habit complete | Completion record stored | Habit log returned | PASS |
+| TC-11 | Generate weekly report | Personalized report generated | AI report returned | PASS |
+| TC-12 | Generate habit suggestions | Suggestions returned | Four AI suggestions returned | PASS |
+| TC-13 | Generate recovery plan | Recovery guidance returned | Three-day plan returned | PASS |
+| TC-14 | AI chatbot analysis | Habit analysis returned | Personalized response received | PASS |
+| TC-15 | Morning motivation | Motivation generated | Personalized message returned | PASS |
+| TC-16 | Database seeding | Sample data inserted | Eight habits and 501 logs created | PASS |
+| TC-17 | Missing Gemini API key | Informative failure response | ok: false with message | PASS |
+| TC-18 | Valid JSON parsing | JSON parsed successfully | Parsed suggestions object | PASS |
+| TC-19 | Invalid JSON parsing | Parsing error raised | SyntaxError caught by test | PASS |
+| TC-20 | Non-array reorder input | Validation error | Validation message returned | PASS |
+| TC-21 | Empty reorder array | 400 Bad Request | 400 Bad Request | PASS |
+| TC-22 | Nonexistent habit ID | 400 Bad Request | 400 Bad Request | PASS |
+| TC-23 | Create DSA habit | Habit stored successfully | Habit document returned | PASS |
+| TC-24 | Valid habit reordering | Successful reorder | Developer reported completion | REPORTED PASS |
+| TC-25 | Reorder persistence | Updated order retrieved | Developer reported completion | REPORTED PASS |
 
-## 5. Issues Identified and Resolved
+PASS indicates that the observed behavior matched the expected
+behavior for the scenario tested.
 
-### BUG-01: Backend Port Conflict
+REPORTED PASS indicates developer-reported completion without
+a separately reviewed API response in the testing record.
 
-- Error: EADDRINUSE on port 8000.
-- Cause: Another backend process was occupying the port.
-- Resolution: Identified the process using netstat, terminated
-  the conflicting Node.js process, and restarted the server.
-- Status: Resolved.
+## 4. Additional Test Scenarios
 
-### BUG-02: Duplicate Frontend Server
+The following scenarios require further verification and are
+not included in the confirmed pass results.
 
-- Error: Vite command-lock detected an existing development process.
-- Cause: Multiple attempts to start the same frontend server.
-- Resolution: Identified the existing Node.js process and avoided
-  running duplicate development servers.
-- Status: Resolved.
+| ID | Scenario | Expected Result | Status |
+|---|---|---|---|
+| TC-26 | Registration with duplicate email | Duplicate registration rejected | Not executed |
+| TC-27 | Invalid login password | Authentication rejected | Not verified |
+| TC-28 | Missing authentication token | 401 Unauthorized | Not verified |
+| TC-29 | Habit creation without name | 400 Bad Request | Not verified |
+| TC-30 | Update habit | Changes persisted | Not verified |
+| TC-31 | Delete habit | Habit and associated logs removed | Not verified |
+| TC-32 | Archive and restore habit | Archive state updated | Not verified |
+| TC-33 | Cross-user habit access | Unauthorized resource access prevented | Not verified |
+| TC-34 | Duplicate IDs in reorder request | Validation error | Not verified |
+| TC-35 | Malformed ObjectId in reorder request | Validation error | Not verified |
+| TC-36 | Gemini API rate limiting | Appropriate failure handling | Not verified |
+| TC-37 | Concurrent database updates | Consistent data | Not verified |
 
-### BUG-03: HTTP/HTTPS Protocol Mismatch
+## 5. Defects and Debugging
 
-- Error: ERR_SSL_PROTOCOL_ERROR.
-- Cause: HTTPS was used to access the local HTTP backend.
-- Resolution: Corrected the request URL to use HTTP.
-- Verification: Backend health response received successfully.
-- Status: Resolved.
+### BUG-01: Invalid Habit Reorder Accepted
 
-## 6. AI Response Validation
+**Endpoint:** PUT /api/habits/reorder
 
-The AI-generated responses were validated against existing habit data.
+**Description:**
 
-| Feature | Observed Result |
-|---------|-----------------|
-| Weekly report | Correctly identified one completion out of seven days |
-| Habit suggestions | Generated four personalized suggestions |
-| Recovery plan | Generated a structured three-day plan |
-| Chat analysis | Correctly identified one completion on Sunday |
-| Morning motivation | Recognized that today's habit was completed |
+The original controller accepted an empty reorder array and
+returned a successful response without performing meaningful
+updates.
 
-## 7. Known Limitations
+**Before Fix:** 200 OK with "Reordered"
 
-- Weekly report calculations may not account for the creation
-  date of newly registered habits.
-- Recovery plans can be generated without a broken streak.
+**Expected Behavior:** 400 Bad Request
+
+**Root Cause:**
+
+The controller checked whether the input was an array but did
+not check whether it contained any elements.
+
+**Resolution:**
+
+Additional validation was implemented for non-empty arrays,
+ObjectId formats, duplicate IDs, and habit ownership.
+
+**Regression Result:** PASS
+
+The updated endpoint returned 400 Bad Request for empty
+arrays and nonexistent habit IDs.
+
+**Evidence:**
+
+![Before fix](code0-evidence/05-reorder-before-fix.png)
+
+![After fix](code0-evidence/12-empty-reorder-regression.png)
+
+![Nonexistent habit](code0-evidence/13-nonexistent-habit-test.png)
+
+### BUG-02: MongoDB Connectivity Failure
+
+**Description:**
+
+MongoDB connections intermittently failed with TLS errors and
+MongooseServerSelectionError.
+
+**Diagnostic Process:**
+
+- Verified network connectivity to MongoDB.
+- Executed an independent Mongoose connection and ping test.
+- Tested IPv4 connection configuration.
+
+**Resolution:**
+
+Updated backend/config/db.js to use the Mongoose connection
+option family: 4.
+
+**Result:**
+
+MongoDB connectivity was restored in the local environment.
+
+The underlying network cause was not conclusively established.
+The IPv4 configuration was a successful local workaround.
+
+### BUG-03: Backend Port Conflict
+
+**Description:**
+
+The backend failed to start with EADDRINUSE because port 8000
+was occupied by another process.
+
+**Resolution:**
+
+Identified the listening process using netstat and stopped the
+conflicting backend process before restarting the application.
+
+**Result:** Backend started successfully.
+
+### BUG-04: Frontend-Backend Protocol Mismatch
+
+**Description:**
+
+An HTTPS request to the local HTTP backend produced
+ERR_SSL_PROTOCOL_ERROR.
+
+**Resolution:**
+
+Used the correct HTTP backend URL for local development.
+
+**Result:** Frontend-backend connectivity established.
+
+## 6. AI Service Verification
+
+The following terminal tests were performed:
+
+- Missing Gemini API key.
+- Valid JSON response parsing.
+- Invalid JSON response parsing.
+
+The tests confirmed the behavior of the AI service utilities
+under the selected scenarios.
+
+![Missing API key](code0-evidence/08-ai-service-missing-key-test.png)
+
+![JSON validation](code0-evidence/09-ai-json-validation.png)
+
+## 7. Code0-Assisted Testing
+
+Code0 assisted with controller review, validation defect
+identification, AI service analysis, and API test generation.
+
+Selected recommendations were independently evaluated through
+manual testing.
+
+Detailed development activities are documented in
+[CODE0-USAGE.md](CODE0-USAGE.md).
+
+## 8. Testing Summary
+
+| Category | Count |
+|---|---:|
+| Total documented scenarios | 37 |
+| Observed passes | 23 |
+| Developer-reported passes | 2 |
+| Not executed or independently verified | 12 |
+
+This assessment does not represent exhaustive test coverage.
+No automated test suite or comprehensive security testing
+was completed.
+
+## 9. Known Limitations
+
+- Gemini AI features depend on external service availability.
 - AI-generated recommendations may vary.
-- Gemini API availability affects AI functionality.
-- Authentication tokens are stored in localStorage.
-- Full automated and production security testing is not completed.
+- Weekly reports may not fully account for newly created habits.
+- Recovery plans may be generated without a broken streak.
+- Reorder operations are not protected by a database transaction.
+- JWT tokens are stored in browser localStorage.
+- Comprehensive automated, concurrency, and security testing
+  remain future improvements.
 
-## 8. Code0-Assisted Testing
+## 10. Conclusion
 
-Code0-assisted testing activities are documented separately in:
+The application was manually tested across major MERN workflows,
+MongoDB operations, AI features, and selected negative scenarios.
 
-[Code0 Development Experience](CODE0-USAGE.md)
+Identified defects were investigated and addressed, with
+regression verification performed for habit reorder validation.
 
-The OpenRouter provider limit temporarily blocked additional
-Code0-assisted development activities.
-
-Independent manual testing continued using Postman and browser
-developer tools.
-
-Only completed and independently verified Code0 activities
-will be recorded as successful.
-
-## 9. Test Evidence
-
-Application screenshots and supporting test evidence are
-maintained in the following directories:
-
-- screenshots/
-- code0-evidence/
-
-## 10. Current Test Summary
-
-- Total planned test cases: 30
-- Passed: 12
-- Pending verification: 18
-- Failed confirmed functionality tests: 0
-
-## 11. Conclusion
-
-The core backend functionality, Gemini AI integration, and basic
-frontend-backend communication have been verified successfully.
-
-Additional frontend, negative, security, and integration testing
-is required before final submission.
-
-The application provides a functional foundation for habit
-management, progress monitoring, and personalized AI assistance.
+Remaining limitations and unverified scenarios are documented
+transparently.
