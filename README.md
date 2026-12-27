@@ -4,6 +4,18 @@ A full-stack habit management application built using the MERN stack,
 integrated with Google Gemini AI to help users build consistent habits,
 track progress, and receive personalized recommendations.
 
+## Live Deployment
+
+- [Live Application](https://ai-habit-tracker-frontend-94g9.onrender.com)
+- [Backend Health Check](https://ai-habit-tracker-ma3f.onrender.com/api/health)
+
+The frontend and backend are hosted on Render,
+with MongoDB Atlas for data storage and Google Gemini
+for AI-powered recommendations.
+
+The free-tier backend may experience cold starts
+after periods of inactivity.
+
 ## 1. Problem Statement
 
 Many individuals struggle to maintain daily habits due to a lack of
